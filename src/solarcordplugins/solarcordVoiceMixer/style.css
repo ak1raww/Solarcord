@@ -7,17 +7,19 @@
     margin-right: 4px;
     border-radius: 4px;
     cursor: pointer;
-    color: #FFF;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    color: #fff;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .vc-svm-btn:hover {
-    color: #FFF;
+    color: #fff;
     background-color: var(--background-modifier-hover);
 }
 
 .vc-svm-btn:active {
-    color: #FFF;
+    color: #fff;
     background-color: var(--background-modifier-active);
 }
 
@@ -39,7 +41,7 @@
 .vc-svm-title {
     font-size: 18px;
     font-weight: 600;
-    color: #FFF;
+    color: #fff;
     flex: 1;
 }
 
@@ -92,7 +94,7 @@
 .vc-svm-displayname {
     font-size: 14px;
     font-weight: 600;
-    color: #FFF;
+    color: #fff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -150,9 +152,12 @@
     border: 1px solid rgb(255 255 255 / 10%);
     border-radius: 4px;
     background-color: #1e1f22;
-    color: #FFF;
+    color: #fff;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        transform 100ms ease;
 }
 
 .vc-svm-quick-btn[data-val="0"] {
@@ -203,7 +208,7 @@
 .vc-svm-quick-btn:hover {
     background-color: #2b2d31;
     border-color: rgb(255 255 255 / 20%);
-    color: #FFF;
+    color: #fff;
 }
 
 .vc-svm-quick-btn:active {
@@ -222,11 +227,14 @@
     border: 1px solid rgb(255 255 255 / 5%);
     border-radius: 8px;
     background-color: #1e1f22;
-    color: #FFF;
+    color: #fff;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        transform 100ms ease;
 }
 
 .vc-svm-reset-button {
@@ -240,7 +248,7 @@
 .vc-svm-default-all-button:hover {
     background-color: #2b2d31;
     border-color: rgb(255 255 255 / 10%);
-    color: #FFF;
+    color: #fff;
 }
 
 .vc-svm-reset-button:active,
@@ -260,5 +268,5 @@
     display: block;
     width: 16px;
     height: 16px;
-    stroke: #FFF;
+    stroke: #fff;
 }

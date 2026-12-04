@@ -20,7 +20,7 @@
     padding-right: 0;
 }
 
-div[class*='list'][class*='collapsed'] .voice-user-buttons {
+div[class*="list"][class*="collapsed"] .voice-user-buttons {
     display: none;
 }
 

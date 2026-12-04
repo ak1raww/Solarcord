@@ -553,8 +553,7 @@
 }
 
 /* stylelint-disable rule-empty-line-before */
-@media (width <=720px) {
-
+@media (width <= 720px) {
     .vc-sentry-stats,
     .vc-sentry-target-grid,
     .vc-sentry-page-tabs,
