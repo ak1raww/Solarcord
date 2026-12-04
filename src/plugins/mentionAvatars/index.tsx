@@ -9,6 +9,7 @@ import "./styles.css";
 import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { useUserAvatarURL } from "@plugins/editUsers/images";
 import showMeYourName from "@plugins/showMeYourName";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
@@ -51,35 +52,38 @@ export default definePlugin({
     description: "Shows user avatars and role icons inside mentions",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Ven, Devs.SerStars],
-    patches: [{
-        // HEY THOR UPDATE SHOW ME YOUR NAME IF THIS SHIT CHANGES TY :)
-        find: ".USER_MENTION)",
-        replacement: {
-            match: /children:`@\$\{(\i\?\?\i)\}`(?<=\.useName\((\i)\).+?)/,
-            replace: "children:$self.renderUsername({username:$1,user:$2,showMeYourNameMention:typeof showMeYourNameMention!=='undefined'?showMeYourNameMention:undefined})"
+    patches: [
+        {
+            // HEY THOR UPDATE SHOW ME YOUR NAME IF THIS SHIT CHANGES TY :)
+            find: ".USER_MENTION)",
+            replacement: {
+                match: /children:`@\$\{(\i\?\?\i)\}`(?<=\.useName\((\i)\).+?)/,
+                replace: "children:$self.renderUsername({username:$1,user:$2,showMeYourNameMention:typeof showMeYourNameMention!=='undefined'?showMeYourNameMention:undefined})"
+            }
+        },
+        {
+            find: ".ROLE_MENTION)",
+            replacement: {
+                match: /children:\[\i&&.{0,100}className:\i.\i,background:!1,.{0,50}?,\i(?=\])/,
+                replace: "$&,$self.renderRoleIcon(arguments[0])"
+            }
+        },
+        {
+            // show avatar in the chat input box
+            find: '"text":"locked"',
+            replacement: {
+                match: /(?<=null==\i\?`<@\$\{(\i)\}>`:)`@\$\{(\i)\}`/,
+                replace: "$self.renderInputMention($2,$1)"
+            }
         }
-    },
-    {
-        find: ".ROLE_MENTION)",
-        replacement: {
-            match: /children:\[\i&&.{0,100}className:\i.\i,background:!1,.{0,50}?,\i(?=\])/,
-            replace: "$&,$self.renderRoleIcon(arguments[0])"
-        }
-    },
-    {
-        // show avatar in the chat input box
-        find: '"text":"locked"',
-        replacement: {
-            match: /(?<=null==\i\?`<@\$\{(\i)\}>`:)`@\$\{(\i)\}`/,
-            replace: "$self.renderInputMention($2,$1)"
-        }
-    }],
+    ],
 
     settings,
 
     renderUsername: ErrorBoundary.wrap(({ user, username, showMeYourNameMention }: { user: User, username: string, showMeYourNameMention: JSX.Element | null | undefined; }) => {
         const [isHovering, setIsHovering] = useState(false);
 
+        const avatarUrl = useUserAvatarURL(user, SelectedGuildStore.getGuildId(), 16, isHovering);
         const nameContent = isPluginEnabled(showMeYourName.name) && showMeYourNameMention
             ? showMeYourNameMention : <>{getUsernameString(username)}</>;
 
@@ -91,7 +95,7 @@ export default definePlugin({
             >
                 {user && (
                     <img
-                        src={user.getAvatarURL(SelectedGuildStore.getGuildId(), 16, isHovering)}
+                        src={avatarUrl}
                         className="vc-mentionAvatars-icon"
                         style={{ borderRadius: "50%" }}
                     />

@@ -57,7 +57,8 @@ const settings = definePluginSettings({
     iconSize: {
         type: OptionType.NUMBER,
         description: "Icon size (px)",
-        default: 32
+        default: 32,
+        min: 1
     },
     iconSpacing: {
         type: OptionType.SELECT,
@@ -242,14 +243,6 @@ export default definePlugin({
             replacement: {
                 match: /userId:\i\.id,guild:\i\}\)(?=])/,
                 replace: "$&,$self.profilePopoutComponent(arguments[0])"
-            }
-        },
-        {
-            find: ",applicationRoleConnection:",
-            predicate: () => settings.store.showOnModal,
-            replacement: {
-                match: /\i\.length>0.{0,250}locale:\i\}\)\}\)/,
-                replace: "$self.profilePopoutComponent(arguments[0]),",
             }
         },
         {

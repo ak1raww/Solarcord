@@ -17,7 +17,8 @@
 */
 
 import { readdirSync, writeFileSync } from "fs";
-import { getEntryPoint, isPluginFile, parseDevs, parseEquicordDevs, parseSolarcordDevs, parseIllegalcordDevs,  parseFile, PluginData } from "./utils";
+
+import { getEntryPoint, isPluginFile, parseDevs, parseEquicordDevs, parseFile, parseIllegalcordDevs, parseSolarcordDevs, PluginData } from "./utils";
 
 (async () => {
     parseDevs();

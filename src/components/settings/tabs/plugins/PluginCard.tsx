@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { showNotice } from "@api/Notices";
+import { NoticeColors, showNotice } from "@api/Notices";
 import { hasAnyVisibleSettings, isPluginEnabled, pluginRequiresRestart, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
 import { Settings } from "@api/Settings";
 import { CogWheel, InfoIcon } from "@components/Icons";
@@ -50,7 +50,11 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
 
             if (failures.length) {
                 logger.error(`Failed to start dependencies for ${plugin.name}: ${failures.join(", ")}`);
-                showNotice("Failed to start dependencies: " + failures.join(", "), "Close", () => null);
+                showNotice({
+                    message: "Failed to start dependencies: " + failures.join(", "),
+                    color: NoticeColors.DANGER
+                });
+
                 return;
             }
 
@@ -110,13 +114,13 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         },
         {
             condition: isIllegalcordPlugin,
-            src: "https://imgur.com/MuNY0Jn.png",
+            src: "https://i.imgur.com/MuNY0Jn.png",
             alt: "Solarcord & Illegalcord",
             title: "Solarcord & Illegalcord Plugin"
         },
         {
             condition: isSolarcordPlugin,
-            src: "https://imgur.com/qmlmDi6.png",
+            src: "https://i.imgur.com/qmlmDi6.png",
             alt: "Solarcord",
             title: "Solarcord Plugin"
         },

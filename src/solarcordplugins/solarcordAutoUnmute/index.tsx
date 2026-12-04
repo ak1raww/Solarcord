@@ -6,10 +6,9 @@
 
 import { SolarcordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
-import { findByPropsLazy, findStoreLazy } from "@webpack";
+import { findByPropsLazy } from "@webpack";
 import { ChannelStore, Constants, PermissionsBits, PermissionStore, RestAPI, UserStore } from "@webpack/common";
 
-const VoiceStateStore = findStoreLazy("VoiceStateStore");
 const VoiceActions = findByPropsLazy("toggleSelfMute");
 
 interface VoiceState {

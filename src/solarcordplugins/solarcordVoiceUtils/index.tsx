@@ -133,23 +133,6 @@ function getChannelFromNode(node: Element | null): Channel | null {
     return null;
 }
 
-function getChannelIdFromNode(node: Element | null): string | null {
-    return getChannelFromNode(node)?.id || null;
-}
-
-function getGuildIdFromNode(node: Element | null): string | null {
-    if (!node) return null;
-    let fiber = getFiber(node);
-    for (let i = 0; i < 30 && fiber; i++) {
-        const props = fiber.memoizedProps;
-        if (props?.guildId) return props.guildId;
-        if (props?.channel?.guild_id) return props.channel.guild_id;
-        if (fiber.stateNode?.props?.guildId) return fiber.stateNode.props.guildId;
-        fiber = fiber.return;
-    }
-    return null;
-}
-
 function findVoiceUserRow(target: Element | null): HTMLElement | null {
     if (!target) return null;
     const selectors = [
@@ -250,7 +233,6 @@ function onChannelSelect({ guildId }: { guildId: string | null; }) {
 }
 
 let dragData: string[] | null = null;
-let dragSourceGuildId: string | null = null;
 
 function onDragStart(e: DragEvent) {
     const target = e.target as HTMLElement;
@@ -261,8 +243,6 @@ function onDragStart(e: DragEvent) {
     if (selectedIds.length === 0) return;
 
     dragData = selectedIds;
-    const guildId = getGuildIdFromNode(row);
-    if (guildId) dragSourceGuildId = guildId;
 
     if (e.dataTransfer) {
         e.dataTransfer.effectAllowed = "move";
@@ -300,7 +280,6 @@ function onDragLeave(e: DragEvent) {
 
 function onDragEnd(e: DragEvent) {
     dragData = null;
-    dragSourceGuildId = null;
     clearChannelOutlines();
 }
 
@@ -562,6 +541,5 @@ export default definePlugin({
         removeStyle();
         SelectionStore.clear();
         dragData = null;
-        dragSourceGuildId = null;
     },
 });
